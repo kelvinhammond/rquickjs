@@ -433,7 +433,7 @@ impl<'js> Ctx<'js> {
     #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "futures")))]
     pub fn spawn<F>(&self, future: F)
     where
-        F: Future<Output = ()> + 'js,
+        F: Future<Output = ()> + crate::markers::ParallelSend + 'js,
     {
         unsafe { self.get_runtime_opaque().push(future) }
     }

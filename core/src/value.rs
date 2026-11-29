@@ -89,6 +89,14 @@ impl<'js> Drop for Value<'js> {
     }
 }
 
+// SAFETY: a `Value` can only be reached from inside `with`/`async_with`, whose
+// `for<'js>` closure bound stops it escaping, so every use happens while the
+// runtime lock is held. Under `parallel` that lock is a real mutex, so two threads
+// can never run QuickJS against the same value at once. `Ctx` already relies on the
+// same argument (it is unconditionally `Send`).
+#[cfg(feature = "parallel")]
+unsafe impl<'js> Send for Value<'js> {}
+
 impl<'js> fmt::Debug for Value<'js> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         let type_ = self.type_of();
