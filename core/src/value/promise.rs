@@ -47,7 +47,7 @@ impl<'js> Promise<'js> {
     #[cfg(feature = "futures")]
     pub fn wrap_future<F, R>(ctx: &Ctx<'js>, future: F) -> Result<Self>
     where
-        F: Future<Output = R> + 'js,
+        F: Future<Output = R> + crate::markers::ParallelSend + 'js,
         R: IntoJs<'js>,
     {
         let (promise, resolve, reject) = ctx.promise()?;
@@ -259,7 +259,7 @@ impl<T> From<T> for Promised<T> {
 #[cfg(feature = "futures")]
 impl<'js, T, R> IntoJs<'js> for Promised<T>
 where
-    T: Future<Output = R> + 'js,
+    T: Future<Output = R> + crate::markers::ParallelSend + 'js,
     R: IntoJs<'js> + 'js,
 {
     fn into_js(self, ctx: &Ctx<'js>) -> Result<Value<'js>> {

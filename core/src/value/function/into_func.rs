@@ -37,7 +37,7 @@ macro_rules! impl_to_js_function {
         where
             Fun: Fn($($t),*) -> Fut + 'js,
             ($($t,)*): FromParams<'js> + 'js,
-            Fut: Future<Output = R> + 'js,
+            Fut: Future<Output = R> + crate::markers::ParallelSend + 'js,
             R: IntoJs<'js> + 'js,
         {
 
@@ -81,7 +81,7 @@ macro_rules! impl_to_js_function {
         where
             Fun: FnMut($($t),*) -> Fut + 'js,
             ($($t,)*): FromParams<'js> + 'js,
-            Fut: Future<Output = R> + 'js,
+            Fut: Future<Output = R> + crate::markers::ParallelSend + 'js,
             R: IntoJs<'js> + 'js,
         {
 
@@ -125,7 +125,7 @@ macro_rules! impl_to_js_function {
         where
             Fun: FnOnce($($t),*) -> Fut + 'js,
             ($($t,)*): FromParams<'js> + 'js,
-            Fut: Future<Output = R> + 'js,
+            Fut: Future<Output = R> + crate::markers::ParallelSend + 'js,
             R: IntoJs<'js> + 'js,
         {
 

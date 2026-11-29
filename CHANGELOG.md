@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking Changes
 
+- Require `ParallelSend` on futures passed to `Ctx::spawn`, `Promise::wrap_future` and
+  `Promised` when the `parallel` feature is enabled. Queued futures live inside the
+  runtime, which is `Send` under `parallel`, so a `!Send` future could previously be
+  moved to and polled on a different thread than the one it was created on.
+
 ### Added
 
 ### Changed
